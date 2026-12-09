@@ -1,4 +1,4 @@
-# AC-TrackDay
+# ACE-TrackDay
 
 Circuit **Track Day & Touristenfahrten** session builder for **Assetto Corsa EVO** (Single Player).
 
@@ -10,13 +10,13 @@ Circuit **Track Day & Touristenfahrten** session builder for **Assetto Corsa EVO
 
 Assetto Corsa EVO's kinematic Free Roam traffic (`TrafficManager`) only exists on the Eifel open-world map because regular circuits do not have `traffic.roadcache` road-network splines.
 
-**AC-TrackDay** brings a lively **Track Day / Touristenfahrten** atmosphere to **every circuit in Assetto Corsa EVO** (Nordschleife, Suzuka, Laguna Seca, Imola, Monza, Brands Hatch, Mount Panorama, etc.) using ACE's own full-physics AI drivers — with **zero memory patching**, **zero process injection**, and **automatic backups**.
+**ACE-TrackDay** brings a lively **Track Day / Touristenfahrten** atmosphere to **every circuit in Assetto Corsa EVO** (Nordschleife, Suzuka, Laguna Seca, Imola, Monza, Brands Hatch, Mount Panorama, etc.) using ACE's own full-physics AI drivers — with **zero memory patching**, **zero process injection**, and **automatic backups**.
 
 ---
 
 ## How It Works
 
-**AC-TrackDay** safely edits ACE's native protobuf session save files in `Saved Games\ACE\GameModes\`:
+**ACE-TrackDay** safely edits ACE's native protobuf session save files in `Saved Games\ACE\GameModes\`:
 - `GameModeType_RACE_WEEKEND.gamemodesave` → configures the **Open Practice** session for long, relaxed multi-class Track Days (up to 4 hours, polite low-aggression AI, mixed PI `0–100`, wide strength spread so slow street cars and fast track cars share the circuit).
 - `GameModeType_INSTANT_RACE.gamemodesave` → configures an **Instant Race Traffic Weave** starting from the back of the grid through a mixed multi-class field.
 
@@ -52,17 +52,17 @@ Unlike Free Roam's lightweight kinematic traffic, circuit Track Day uses **full-
 ### Option A — Prebuilt Release (Easiest)
 1. Download the latest `.zip` from **Releases** and extract anywhere (requires Windows x64 + [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
 2. Pick your desired circuit in ACE (**Race Weekend** or **Instant Race**), then **close ACE** (ACE overwrites `.gamemodesave` while running).
-3. Run `AC-TrackDay.exe`, pick a preset (or customize the sliders), and click **APPLY TRACK DAY PROFILE**.
+3. Run `ACE-TrackDay.exe`, pick a preset (or customize the sliders), and click **APPLY TRACK DAY PROFILE**.
 4. Click **Launch ACE via Steam**, open **Race Weekend** (enter Practice) or **Instant Race**, and hit the track!
 
 ### Option B — Build from Source
 Prerequisite: [.NET 10 SDK](https://dotnet.microsoft.com/download) on Windows.
 
 ```powershell
-git clone https://github.com/fonsecajr/AC-TrackDay.git
-cd AC-TrackDay
-dotnet build AC-TrackDay.csproj -c Release
-.\Launch_AC-TrackDay.cmd
+git clone https://github.com/fonsecajr/ACE-TrackDay.git
+cd ACE-TrackDay
+dotnet build ACE-TrackDay.csproj -c Release
+.\Launch_ACE-TrackDay.cmd
 ```
 
 ---

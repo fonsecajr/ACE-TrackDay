@@ -3,9 +3,9 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <AssemblyName>AC-TrackDay</AssemblyName>
+    <AssemblyName>ACE-TrackDay</AssemblyName>
     <RootNamespace>AcTrackDay</RootNamespace>
-    <Product>AC-TrackDay</Product>
+    <Product>ACE-TrackDay</Product>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
