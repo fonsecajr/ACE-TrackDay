@@ -122,8 +122,6 @@ public partial class MainWindow : Window
             MinStrSlider.Value = Math.Clamp(p.MinStrength, 40, 95);
             MaxStrSlider.Value = Math.Clamp(p.MaxStrength, 50, 100);
             MultiClassChk.IsChecked = p.OpenMultiClass;
-            StartBackChk.IsChecked = p.StartFromBack;
-            StartBackChk.IsEnabled = p.Mode == TrackDayMode.InstantRaceWeave;
             UpdateLabels();
         }
         finally
@@ -141,7 +139,7 @@ public partial class MainWindow : Window
         _current.MinStrength = (int)Math.Round(MinStrSlider.Value);
         _current.MaxStrength = Math.Max(_current.MinStrength, (int)Math.Round(MaxStrSlider.Value));
         _current.OpenMultiClass = MultiClassChk.IsChecked == true;
-        _current.StartFromBack = StartBackChk.IsChecked == true;
+        _current.StartFromBack = false;
     }
 
     private void UpdateLabels()
@@ -162,7 +160,6 @@ public partial class MainWindow : Window
     {
         if (_updatingUi || !IsLoaded) return;
         ReadUiIntoProfile();
-        StartBackChk.IsEnabled = _current.Mode == TrackDayMode.InstantRaceWeave;
         RefreshSaveSummary();
     }
 

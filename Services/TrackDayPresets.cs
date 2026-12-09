@@ -10,12 +10,12 @@ public static class TrackDayPresets
         new TrackDayProfile
         {
             Name = "Touristenfahrten",
-            Subtitle = "2h Open Practice • Max AI • All Classes",
+            Subtitle = "Max Track Grid (up to 49 AI) • Low Aggr",
             Mode = TrackDayMode.RaceWeekendPractice,
-            NumOpponents = 40,
+            NumOpponents = 49,
             DurationMinutes = 120,
-            MinStrength = 55,
-            MaxStrength = 92,
+            MinStrength = 80,
+            MaxStrength = 95,
             Aggression = AiAggression.Low,
             OpenMultiClass = true,
             StartFromBack = false
@@ -23,11 +23,11 @@ public static class TrackDayPresets
         new TrackDayProfile
         {
             Name = "Busy Track Day",
-            Subtitle = "90 min Practice • 24 AI • Mixed PI",
+            Subtitle = "24 AI • Relaxed Pace • Low Aggr",
             Mode = TrackDayMode.RaceWeekendPractice,
             NumOpponents = 24,
             DurationMinutes = 90,
-            MinStrength = 65,
+            MinStrength = 80,
             MaxStrength = 90,
             Aggression = AiAggression.Low,
             OpenMultiClass = true,
@@ -35,29 +35,29 @@ public static class TrackDayPresets
         },
         new TrackDayProfile
         {
-            Name = "GT / Fast Session",
-            Subtitle = "60 min Practice • 24 AI • Class-Matched",
+            Name = "Fast GT Session",
+            Subtitle = "24 AI • High Skill • Medium Aggr",
             Mode = TrackDayMode.RaceWeekendPractice,
             NumOpponents = 24,
             DurationMinutes = 60,
-            MinStrength = 80,
-            MaxStrength = 96,
+            MinStrength = 85,
+            MaxStrength = 98,
             Aggression = AiAggression.Medium,
             OpenMultiClass = false,
             StartFromBack = false
         },
         new TrackDayProfile
         {
-            Name = "Back-of-Grid Weave",
-            Subtitle = "30 min Quick Race • Start Last • All 9 Classes",
-            Mode = TrackDayMode.InstantRaceWeave,
-            NumOpponents = 30,
-            DurationMinutes = 30,
-            MinStrength = 60,
+            Name = "Light Practice",
+            Subtitle = "12 AI • Low CPU Load • Low Aggr",
+            Mode = TrackDayMode.RaceWeekendPractice,
+            NumOpponents = 12,
+            DurationMinutes = 60,
+            MinStrength = 80,
             MaxStrength = 92,
             Aggression = AiAggression.Low,
             OpenMultiClass = true,
-            StartFromBack = true
+            StartFromBack = false
         }
     ];
 
