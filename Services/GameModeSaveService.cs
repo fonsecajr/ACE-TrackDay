@@ -75,7 +75,9 @@ public static class GameModeSaveService
         int maxStr = (int)(sf.FirstOrDefault(f => f.FieldNumber == 31 && f.WireType == 0)?.VarintValue ?? 90);
         int aggr = (int)(sf.FirstOrDefault(f => f.FieldNumber == 32 && f.WireType == 0)?.VarintValue ?? 1);
         bool singleMake = (sf.FirstOrDefault(f => f.FieldNumber == 12 && f.WireType == 0)?.VarintValue ?? 0) != 0;
-        bool hasClassFilter = sf.Any(f => f.FieldNumber == 23);
+        bool isCustomGrid = (sf.FirstOrDefault(f => f.FieldNumber == 6 && f.WireType == 0)?.VarintValue ?? 0) == 1;
+        var cf = sf.FirstOrDefault(f => f.FieldNumber == 23 && f.WireType == 2);
+        bool allClasses = cf != null && cf.Payload.Length > 0 && cf.Payload.All(b => b != 0);
 
         return new GameModeSummary(
             path,
@@ -89,7 +91,7 @@ public static class GameModeSaveService
             minStr,
             maxStr,
             (AiAggression)Math.Clamp(aggr, 0, 2),
-            !singleMake && !hasClassFilter);
+            !singleMake && isCustomGrid && allClasses);
     }
 
     public static (bool Ok, string Message) ApplyProfile(TrackDayProfile profile)
@@ -131,7 +133,7 @@ public static class GameModeSaveService
 
         string modeLabel = profile.Mode == TrackDayMode.RaceWeekendPractice
             ? "Race Weekend (Practice)"
-            : "Instant Race";
+            : "Quick Race";
         return (true, $"Saved Track Day profile to {modeLabel}: {profile.NumOpponents} AI, {profile.DurationMinutes} min, Strength {profile.MinStrength}–{profile.MaxStrength}%.");
     }
 
@@ -188,10 +190,10 @@ public static class GameModeSaveService
         using var ms = new MemoryStream();
 
         // Fields we replace:
-        // 2=duration, 3=duration_type (1=Time), 7=num_opponents, 11=cached opponents (strip to regenerate),
-        // 12=single_make, 18=min_pi, 19=max_pi, 22=starting_position, 23=class_filter,
-        // 30=min_strength, 31=max_strength, 32=aggressivness
-        HashSet<int> replaced = [2, 3, 7, 11, 12, 22, 30, 31, 32];
+        // 2=duration, 3=duration_type (1=Time), 6=grid_type (0=AUTO, 1=CUSTOM), 7=num_opponents,
+        // 11=cached opponents (strip to regenerate), 12=single_make, 18..21=PI bounds,
+        // 22=starting_position, 23=class_filter (9 packed bools), 30=min_strength, 31=max_strength, 32=aggressivness
+        HashSet<int> replaced = [2, 3, 6, 7, 11, 12, 22, 30, 31, 32];
         if (p.OpenMultiClass)
         {
             replaced.Add(18);
@@ -214,17 +216,23 @@ public static class GameModeSaveService
         WriteVarintField(ms, 3, 1); // Time-based duration
         WriteVarintField(ms, 7, (ulong)Math.Clamp(p.NumOpponents, 1, 50));
 
-        if (!p.OpenMultiClass)
+        if (p.OpenMultiClass)
         {
-            // Keep class-matched / single-make off (0) unless user wants open multi-class
-        }
-        else
-        {
-            // Open Multi-Class: single_make=false, class_filter omitted, min_pi/max_pi & min_evo_pi/max_evo_pi = 0..100
+            // CUSTOM grid + single_make=false (omitted) + ALL 9 car classes enabled + full PI 0..100
+            WriteVarintField(ms, 6, 1); // GameModeSelectionGridType_CUSTOM
             WriteFloatField(ms, 18, 0.0f);
             WriteFloatField(ms, 19, 100.0f);
             WriteFloatField(ms, 20, 0.0f);
             WriteFloatField(ms, 21, 100.0f);
+
+            // Preserve original class_filter length if present (default 9 classes)
+            int classCount = fields.FirstOrDefault(f => f.FieldNumber == 23 && f.WireType == 2)?.Payload.Length ?? 9;
+            if (classCount < 9) classCount = 9;
+            byte[] allClasses = new byte[classCount];
+            Array.Fill(allClasses, (byte)1);
+            WriteVarint(ms, (23UL << 3) | 2);
+            WriteVarint(ms, (ulong)allClasses.Length);
+            ms.Write(allClasses, 0, allClasses.Length);
         }
 
         if (p.Mode == TrackDayMode.InstantRaceWeave && p.StartFromBack)

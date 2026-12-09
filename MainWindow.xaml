@@ -72,7 +72,7 @@
                         <TextBlock Text="Target ACE Mode" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
                         <ComboBox x:Name="ModeCombo" SelectionChanged="ModeCombo_Changed" Padding="8,5">
                             <ComboBoxItem Content="Race Weekend → Open Practice (Best for Track Day)"/>
-                            <ComboBoxItem Content="Instant Race → Start From Back (Traffic Weave)"/>
+                            <ComboBoxItem Content="Quick Race → Start From Back (Traffic Weave)"/>
                         </ComboBox>
                     </StackPanel>
 
@@ -130,8 +130,8 @@
                 <Separator Background="{StaticResource BorderSubtle}" Margin="0,12,0,10"/>
 
                 <UniformGrid Columns="2">
-                    <CheckBox x:Name="MultiClassChk" Content="Open Multi-Class (Mix ALL cars &amp; PI 0–100)" Style="{StaticResource DarkCheckBox}" Checked="AnyControl_Changed" Unchecked="AnyControl_Changed"/>
-                    <CheckBox x:Name="StartBackChk" Content="Start From Back of Grid (Instant Race only)" Style="{StaticResource DarkCheckBox}" Checked="AnyControl_Changed" Unchecked="AnyControl_Changed"/>
+                    <CheckBox x:Name="MultiClassChk" Content="Open Multi-Class (Custom Grid • All 9 Classes)" Style="{StaticResource DarkCheckBox}" Checked="AnyControl_Changed" Unchecked="AnyControl_Changed"/>
+                    <CheckBox x:Name="StartBackChk" Content="Start From Back of Grid (Quick Race only)" Style="{StaticResource DarkCheckBox}" Checked="AnyControl_Changed" Unchecked="AnyControl_Changed"/>
                 </UniformGrid>
             </StackPanel>
         </Border>

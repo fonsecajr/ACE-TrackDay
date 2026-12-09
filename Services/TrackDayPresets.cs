@@ -49,7 +49,7 @@ public static class TrackDayPresets
         new TrackDayProfile
         {
             Name = "Back-of-Grid Weave",
-            Subtitle = "30 min Instant Race • Start Last • All Classes",
+            Subtitle = "30 min Quick Race • Start Last • All 9 Classes",
             Mode = TrackDayMode.InstantRaceWeave,
             NumOpponents = 30,
             DurationMinutes = 30,
