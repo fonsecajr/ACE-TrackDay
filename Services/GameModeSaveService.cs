@@ -196,6 +196,8 @@ public static class GameModeSaveService
         {
             replaced.Add(18);
             replaced.Add(19);
+            replaced.Add(20);
+            replaced.Add(21);
             replaced.Add(23);
         }
 
@@ -218,9 +220,11 @@ public static class GameModeSaveService
         }
         else
         {
-            // Open Multi-Class: single_make=false (omitted), class_filter omitted, min_pi=0.0f, max_pi=100.0f
+            // Open Multi-Class: single_make=false, class_filter omitted, min_pi/max_pi & min_evo_pi/max_evo_pi = 0..100
             WriteFloatField(ms, 18, 0.0f);
             WriteFloatField(ms, 19, 100.0f);
+            WriteFloatField(ms, 20, 0.0f);
+            WriteFloatField(ms, 21, 100.0f);
         }
 
         if (p.Mode == TrackDayMode.InstantRaceWeave && p.StartFromBack)
